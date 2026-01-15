@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arepita ProMax</title>
+<style>
+/* Fondo estilo galaxia desde tu repositorio */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: url('galaxia.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+}
+
+/* Título */
+h1 {
+    color: #ff6f61;
+    margin-top: 20px;
+}
+
+/* Barra de búsqueda */
+#search-bar {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    max-width: 600px;
+}
+
+#search-bar input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+}
+
+#search-bar button {
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    background-color: #61dafb;
+    color: #000;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#search-bar button:hover {
+    background-color: #21a1f1;
+}
+
+/* Iframe para mostrar contenido */
+iframe {
+    width: 90%;
+    height: 70vh;
+    border: 2px solid #61dafb;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Arepita ProMax</h1>
+
+<div id="search-bar">
+    <input type="text" id="url" placeholder="Escribe una URL o tu página">
+    <button onclick="ir()">Ir</button>
+</div>
+
+<iframe id="ventana" srcdoc="<h2>Bienvenido a Arepita ProMax</h2><p>Escribe algo arriba para mostrar tu página aquí.</p>"></iframe>
+
+<script>
+function ir() {
+    let input = document.getElementById('url').value.trim();
+    if (!input) return;
+
+    // Si es una URL completa
+    if (input.startsWith('http')) {
+        document.getElementById('ventana').src = input;
+    } else {
+        // Si no es URL, crear contenido interno propio
+        document.getElementById('ventana').srcdoc = `
+            <html>
+            <body style="background:black;color:white;font-family:Arial;text-align:center;">
+                <h1>${input}</h1>
+                <p>¡Esta es tu página dentro de Arepita ProMax!</p>
+            </body>
+            </html>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
